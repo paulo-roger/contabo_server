@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Converse.js</title>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Converse XMPP/Jabber Chat" />
+  <meta name="author" content="JC Brand" />
+  <meta name="keywords" content="xmpp chat webchat converse.js" />
+  <link rel="manifest" href="./manifest.json">
+  <link rel="shortcut icon" type="image/ico" href="dist/images/favicon.ico"/>
+  <link type="text/css" rel="stylesheet" media="screen" href="dist/converse.min.css" />
+  <script src="3rdparty/libsignal-protocol.js"></script>
+  <script src="dist/converse.min.js"></script>
+</head>
+
+<body class="reset" style="background-color: var(--global-background-color)">
+<div id="conversejs-bg"></div>
+<script src="https://unpkg.com/tldts/dist/index.umd.min.js"></script>
+<script type="module">
+  const { getDomain } = tldts;
+
+  async function loadJSON(url) {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    return await response.json();
+  }
+
+  async function initializeConverse() {
+    const hostname = window.location.hostname;
+    let server = await getDomain(hostname);
+    const baseConfig = await loadJSON('./config/baseconfig.json')
+    
+    try {
+      let serverConfig;
+      
+      switch (server) {
+        case "lemmy.eco.br":
+          serverConfig = await loadJSON('./config/lemmyecobr.json');
+          break;
+        case "xampu.net":
+          serverConfig = await loadJSON('./config/xampunet.json');
+          break;
+        case "tea.social.br": 
+          serverConfig = await loadJSON('./config/teasocialbr.json');
+          break;
+        default:
+          serverConfig = await loadJSON('./config/xmppecobr.json');
+      }
+
+      let finalConfig = {
+        ...baseConfig,
+        ...serverConfig
+      };
+      converse.initialize(finalConfig);
+    } catch (error) {
+      console.error("Error loading configuration:", error);
+    }
+  }
+
+  if (typeof converse !== 'undefined') {
+    initializeConverse();
+  } else {
+    window.addEventListener('converse-loaded', initializeConverse);
+  }
+</script>
+</html>

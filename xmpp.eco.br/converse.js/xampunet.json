@@ -1,0 +1,7 @@
+{
+  "websocket_url": "wss://xampu.net/ws",
+  "bosh_service_url": "https://xampu.net/http-bind",
+  "default_domain": "xampu.net",
+  "domain_placeholder": "xampu.net",
+  "locked_domain": "xampu.net"
+}

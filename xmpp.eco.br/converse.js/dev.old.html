@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Converse.js</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Converse XMPP/Jabber Chat" />
+    <meta name="author" content="JC Brand" />
+    <meta name="keywords" content="xmpp chat webchat converse.js" />
+    <link rel="manifest" href="./manifest.json">
+    <link rel="shortcut icon" type="image/ico" href="images/favicon.ico"/>
+    <link type="text/css" rel="stylesheet" media="screen" href="dist/converse.css" />
+    <script src="3rdparty/libsignal-protocol.js"></script>
+    <script src="dist/converse.js"></script>
+</head>
+
+<body class="reset" style="background-color: var(--global-background-color)">
+<div id="conversejs-bg"></div>
+<script src="https://unpkg.com/tldts/dist/index.umd.min.js"></script>
+<script>
+// Get the current domain from the browser
+const hostname = window.location.hostname;
+
+//    converse.plugins.add('converse-debug', {
+//        initialize () {
+//            const { _converse } = this;
+//            window._converse = _converse;
+//        }
+//    });
+
+const { getDomain } = tldts;
+
+let vHost = getDomain(hostname).domain;
+let xmppSubdomain = "xmpp"
+
+let endpoint = "/api/status"
+
+console.log("****************************" + vHost);
+
+fetch(`https://${vHost}${endpoint}`, {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({})
+})
+.then(response => response.json())
+.then(data => console.log('Success:', data))
+.catch(error => console.error('Error:', error));
+
+converse.initialize({
+    i18n: 'pt_br',
+    theme: 'concord',
+    auto_away: 300,
+    enable_smacks: true,
+    loglevel: 'debug',
+    message_archiving: 'always',
+    muc_respect_autojoin: true,
+    view_mode: 'fullscreen',
+    websocket_url: 'wss://${vHost}/ws',
+    // 'wss://conversejs.org/xmpp-websocket',
+    // whitelisted_plugins: ['converse-debug'],
+    // connection_options: { worker: '/dist/shared-connection-worker.js' }
+    // bosh_service_url: 'https://${currentDomain}/http-bind',
+    default_domain: vHost,
+    domain_placeholder: vHost,
+    locked_domain: vHost,
+    allow_non_roster_messaging: true,
+    omemo_default: true
+});
+</script>
+</html>

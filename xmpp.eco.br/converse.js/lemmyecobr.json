@@ -1,0 +1,6 @@
+{
+  "websocket_url": "wss://xmpp.lemmy.eco.br/ws",
+  "default_domain": "lemmy.eco.br",
+  "domain_placeholder": "lemmy.eco.br",
+  "locked_domain": "lemmy.eco.br"
+}

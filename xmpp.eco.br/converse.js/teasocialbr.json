@@ -1,0 +1,6 @@
+{
+  "websocket_url": "wss://tea.social.br/ws",
+  "default_domain": "tea.social.br",
+  "domain_placeholder": "tea.social.br",
+  "locked_domain": "tea.social.br"
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Converse.js</title>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Converse XMPP/Jabber Chat" />
+  <meta name="author" content="JC Brand" />
+  <meta name="keywords" content="xmpp chat webchat converse.js" />
+  <link rel="manifest" href="./manifest.json">
+  <link rel="shortcut icon" type="image/ico" href="images/favicon.ico"/>
+  <link type="text/css" rel="stylesheet" media="screen" href="dist/converse.css" />
+  <script src="3rdparty/libsignal-protocol.js"></script>
+  <script src="dist/converse.js"></script>
+</head>
+
+<body class="reset" style="background-color: var(--global-background-color)">
+<div id="conversejs-bg"></div>
+<script src="https://unpkg.com/tldts/dist/index.umd.min.js"></script>
+<script type="module">
+  const { getDomain } = tldts;
+
+  async function initializeConverse() {
+    const hostname = window.location.hostname;
+    let server = await getDomain(hostname);
+
+    console.log(hostname, server);
+    
+    try {
+      let config;
+      
+      switch (server) {
+        case "lemmy.eco.br":
+          config = await import('./lemmyecobr.js');
+          converse.initialize(config.lemmyecobr);
+          break;
+        case "xampu.net":
+          config = await import('./xampunet.js');
+          converse.initialize(config.xampunet);
+          break;
+        case "tea.social.br": 
+          config = await import('./teasocialbr.js');
+          converse.initialize(config.teasocialbr);
+          break;
+        default:
+          config = await import('./xmppecobr.js');
+          converse.initialize(config.xmppecobr);
+      }
+    } catch (error) {
+      console.error("Error loading configuration:", error);
+    }
+  }
+
+  if (typeof converse !== 'undefined') {
+    initializeConverse();
+  } else {
+    window.addEventListener('converse-loaded', initializeConverse);
+  }
+</script>
+</html>

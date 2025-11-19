@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Converse.js</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Converse XMPP/Jabber Chat" />
+    <meta name="author" content="JC Brand" />
+    <meta name="keywords" content="xmpp chat webchat converse.js" />
+    <link rel="manifest" href="./manifest.json">
+    <link rel="shortcut icon" type="image/ico" href="images/favicon.ico"/>
+    <link type="text/css" rel="stylesheet" media="screen" href="dist/converse.css" />
+    <script src="3rdparty/libsignal-protocol.js"></script>
+    <script src="dist/converse.js"></script>
+</head>
+
+<body class="reset" style="background-color: var(--global-background-color)">
+<div id="conversejs-bg"></div>
+<script src="https://unpkg.com/tldts/dist/index.umd.min.js"></script>
+<script>
+//    converse.plugins.add('converse-debug', {
+//        initialize () {
+//            const { _converse } = this;
+//            window._converse = _converse;
+//        }
+//    });
+
+import { lemmyecobr } from './lemmyecobr.js';
+import { teasocialbr } from './teasocialbr.js';
+import { xampunet } from './xampunet.js';
+import { xmppecobr } from './xmppecobr.js';
+
+const { getDomain } = tldts;
+
+// Get the current domain from the browser
+const hostname = window.location.hostname;
+if (hostname) {
+  let server = getDomain(hostname).domain;
+
+  switch (server) {
+    case "lemmy.eco.br":
+      converse.initialize(lemmyecobr);
+      break;
+    case "xampu.net":
+      converse.initialize(xampunet);
+      break;
+    case "tea.social.br": 
+      converse.initialize();
+      break;
+    default:
+      converse.initialize(xmppecobr);
+  }
+
+}
+</script>
+</html>

@@ -1,0 +1,7 @@
+{
+  "websocket_url": "wss://xmpp.eco.br/ws",
+  "bosh_service_url": "https://xmpp.eco.br/http-bind",
+  "default_domain": "xmpp.eco.br",
+  "domain_placeholder": "xmpp.eco.br",
+  "locked_domain": "xmpp.eco.br"
+}

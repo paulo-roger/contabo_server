@@ -1,0 +1,13 @@
+{
+  "i18n": "pt_br",
+  "theme": "concord",
+  "auto_away": 300,
+  "allow_registration": false,
+  "enable_smacks": true,
+  "loglevel": "info",
+  "message_archiving": "always",
+  "muc_respect_autojoin": true,
+  "view_mode": "fullscreen",
+  "allow_non_roster_messaging": true,
+  "omemo_default": true
+}
